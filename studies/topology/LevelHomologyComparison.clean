@@ -57,4 +57,49 @@ Result shifted level pair admits ordinary comparison:
           homology module(field,H,subspace(X,S.ambient)),alpha,
           ordinary to relative homology(field,H,X,certify pair data(X,S,nesting)))))
 
+Result expanded level homology is band homology:
+  Attribution: level_comparison; named-space specialization; original
+  Let K: Type
+  Let field: FieldStructure(K)
+  Let H: HomologyTheory(K,field)
+  Let X: TopologicalSpace
+  Let f: ContinuousRealMap(X)
+  Let a,r: Real
+  Let S = expanded pair(level problem(X,f,a),r)
+  Let W = level band space(X,f,a,r)
+  Conclude:
+    there exists (nesting: Evidence((nested pair(X,S))),
+      isomorphic modules(field,relative homology(field,H,X,certify pair data(X,S,nesting)),
+        homology module(field,H,W)))
+
+Result perturbed level homology is fiber homology:
+  Attribution: level_comparison; named-space specialization; original
+  Let K: Type
+  Let field: FieldStructure(K)
+  Let H: HomologyTheory(K,field)
+  Let X: TopologicalSpace
+  Let f,g: ContinuousRealMap(X)
+  Let a: Real
+  Let S = perturbed pair(level problem(X,f,a),g)
+  Let W = level fiber space(X,g,a)
+  Conclude:
+    there exists (nesting: Evidence((nested pair(X,S))),
+      isomorphic modules(field,relative homology(field,H,X,certify pair data(X,S,nesting)),
+        homology module(field,H,W)))
+
+Result shifted level homology is fiber homology:
+  Attribution: level_comparison; named-space specialization; original
+  Let K: Type
+  Let field: FieldStructure(K)
+  Let H: HomologyTheory(K,field)
+  Let X: TopologicalSpace
+  Let f: ContinuousRealMap(X)
+  Let a,t: Real
+  Let S = shifted pair(level problem(X,f,a),t)
+  Let W = level fiber space(X,f,a+t)
+  Conclude:
+    there exists (nesting: Evidence((nested pair(X,S))),
+      isomorphic modules(field,relative homology(field,H,X,certify pair data(X,S,nesting)),
+        homology module(field,H,W)))
+
 -- generated: 2026-10-23 role=assisted; LLM-authored portions; see PROVENANCE.md

@@ -5030,6 +5030,38 @@
       "pending": [
         "Full regression, production routing and general backward contextual family recovery"
       ]
+    },
+    {
+      "id": "named_level_spaces_and_module_isomorphism",
+      "status": "implemented-library-slice",
+      "environment": "Explicit topology level_sets/pairs modules and algebra inverse_module_maps; fixed field structure and bundled topology.",
+      "source": "level fiber space(X,f,a)",
+      "expected_tree": [
+        "Call",
+        "level fiber space",
+        [
+          [
+            "Local",
+            "X"
+          ],
+          [
+            "Local",
+            "f"
+          ],
+          [
+            "Local",
+            "a"
+          ]
+        ]
+      ],
+      "expected_lean": "Authored definition: declared subspace X (declared level-fiber X f a). Module-isomorphism condition: Exists forward map, Exists reverse map, declared inverse-module-maps condition. No chosen coercion or isomorphism.",
+      "checks": [
+        "verify_level_sets.py: independent definition/statement targets and set/space equalities",
+        "verify_level_homology_comparison.py: independent condition and named-space statement targets; transport of proved inverse maps"
+      ],
+      "pending": [
+        "Naturality of named-space transport, perturbation image diagram, well-group equality and full compiler regression"
+      ]
     }
   ]
 }

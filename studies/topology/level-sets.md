@@ -2,8 +2,7 @@
 
 # Level sets as interlevel data
 
-The [level-set module](../../library/topology/level_sets.clean) supplies three
-Clean-authored definitions: `level problem(X,f,a)`, `level fiber(X,f,a)`, and
+The [level-set module](../../library/topology/level_sets.clean) supplies the Clean-authored set definitions: `level problem(X,f,a)`, `level fiber(X,f,a)`, and
 `level band(X,f,a,r)`. The [study](LevelSets.clean) checks the set-level
 specialization needed for the level well-group setup. No new syntax or native
 mathematical adapter is introduced.
@@ -81,4 +80,24 @@ under `level_set_specialization` in
 Reference links and provenance checks pass. The separate full regression and
 active-label validation jobs are still running; this module does not close those
 compiler acceptance obligations.
+:::
+
+:::llm gpt-6 2026-11-11 role=assisted
+
+## Named topological spaces
+
+`level fiber space(X,f,a)` and `level band space(X,f,a,r)` are now authored
+compositions of `subspace` with the fiber and band definitions. The module
+explicitly imports `pairs.clean`, which declares the subspace construction.
+These are bundled topological spaces, not merely sets; they carry the subspace
+topology inherited from X. They deliberately retain distinct names from the
+set-valued functions even though their mathematical LaTeX displays agree.
+
+Three further results identify each constructed ambient subspace with the
+appropriate fiber or band space. They use equality of bundled spaces obtained
+by applying the subspace constructor to the proved set equality. No unchecked
+coercion, assumed homeomorphism or change of topology is involved.
+The expanded verifier checks thirteen exact targets and eight set/space proofs.
+Named-space homology applications are developed in the
+[level comparison study](level-homology-comparison.md#named-space-conclusions).
 :::

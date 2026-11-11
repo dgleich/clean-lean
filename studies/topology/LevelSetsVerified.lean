@@ -21,6 +21,11 @@ Basic topology with explicit carrier types and topologies.
    This first module is restricted to carrier types in Lean Type 0.
 -/
 
+/-!
+Evidence is an ordinary transparent alias. A parenthesized condition used
+   as a type denotes proofs of that condition. This module supplies no proofs.
+-/
+
 noncomputable abbrev cleanType_Type_c1fed1af64ab6f12e0ed  : Type 1 :=
   Type
 
@@ -449,6 +454,64 @@ noncomputable def cleanDefine_bounded_perturbation_26bde02acb34ce9c0706  («P» 
 noncomputable def cleanDefine_perturbed_pair_5a4edb8733f57f485252  («P» : _root_.cleanStructure_InterlevelProblem_f19133edaa90929c385d) («h» : (_root_.cleanType_ContinuousRealMap_74b566358ab2015f7fa9 ((@_root_.cleanStructure_InterlevelProblem_f19133edaa90929c385d.«space» («P»))))) : _root_.cleanStructure_SpacePairData_44226b7ea10ec0718d0e ((@_root_.cleanStructure_InterlevelProblem_f19133edaa90929c385d.«space» («P»))) :=
   (@_root_.cleanConstructor_space_pair_data_14cdccdfcef446b47fc9 ((@_root_.cleanStructure_InterlevelProblem_f19133edaa90929c385d.«space» («P»))) ((_root_.cleanDefine_inverse_image_31011f72ff8e2a9ce261 ((@_root_.cleanNotation_underlying_real_map_e84010b34b660d5061f5 ((@_root_.cleanStructure_InterlevelProblem_f19133edaa90929c385d.«space» («P»))) («h»))) ((_root_.cleanDefine_closed_interval_1a71d695dd1276061a67 ((@_root_.cleanStructure_InterlevelProblem_f19133edaa90929c385d.«interval» («P»))))))) ((_root_.cleanDefine_inverse_image_31011f72ff8e2a9ce261 ((@_root_.cleanNotation_underlying_real_map_e84010b34b660d5061f5 ((@_root_.cleanStructure_InterlevelProblem_f19133edaa90929c385d.«space» («P»))) («h»))) ((_root_.cleanDefine_selected_endpoints_8dcb5c74e5ca1571a506 ((@_root_.cleanStructure_InterlevelProblem_f19133edaa90929c385d.«interval» («P»))) ((@_root_.cleanStructure_InterlevelProblem_f19133edaa90929c385d.«selection» («P»))))))))
 
+structure cleanStructure_SubsetInclusion_e8d6235fb697d1222ac9 («X» : Type) : Type where
+  «source» : (_root_.cleanType_Set_182ba6b3273812add6f5 («X»))
+  «target» : (_root_.cleanType_Set_182ba6b3273812add6f5 («X»))
+  «containment» : ((_root_.cleanDefine_set_subset_05919499ab956b009bbe («source») («target»)))
+
+noncomputable def cleanConstructor_certified_inclusion_e7f9cf6e90c9d6ad3496 («X» : Type) («source» : (_root_.cleanType_Set_182ba6b3273812add6f5 («X»))) («target» : (_root_.cleanType_Set_182ba6b3273812add6f5 («X»))) («containment» : ((_root_.cleanDefine_set_subset_05919499ab956b009bbe («source») («target»)))) : _root_.cleanStructure_SubsetInclusion_e8d6235fb697d1222ac9 («X») :=
+  @_root_.cleanStructure_SubsetInclusion_e8d6235fb697d1222ac9.mk «X» «source» «target» «containment»
+
+noncomputable def cleanNotation_subset_inclusion_map_5098e95bd42b25cc5474  («X» : Type) («S» : (_root_.cleanType_Set_182ba6b3273812add6f5 («X»))) («T» : (_root_.cleanType_Set_182ba6b3273812add6f5 («X»))) («h» : ((_root_.cleanDefine_set_subset_05919499ab956b009bbe («S») («T»)))) : ((_root_.cleanType_Element_5a8138c45099dbbb1934 («X») («S»))) → ((_root_.cleanType_Element_5a8138c45099dbbb1934 («X») («T»))) :=
+  Set.inclusion h
+
+noncomputable def cleanDefine_certified_inclusion_map_6f8335528777305ea305  («X» : Type) («Q» : _root_.cleanStructure_SubsetInclusion_e8d6235fb697d1222ac9 («X»)) : ((_root_.cleanType_Element_5a8138c45099dbbb1934 («X») ((@_root_.cleanStructure_SubsetInclusion_e8d6235fb697d1222ac9.«source» («X») («Q»))))) → ((_root_.cleanType_Element_5a8138c45099dbbb1934 («X») ((@_root_.cleanStructure_SubsetInclusion_e8d6235fb697d1222ac9.«target» («X») («Q»))))) :=
+  (@_root_.cleanNotation_subset_inclusion_map_5098e95bd42b25cc5474 («X») ((@_root_.cleanStructure_SubsetInclusion_e8d6235fb697d1222ac9.«source» («X») («Q»))) ((@_root_.cleanStructure_SubsetInclusion_e8d6235fb697d1222ac9.«target» («X») («Q»))) ((@_root_.cleanStructure_SubsetInclusion_e8d6235fb697d1222ac9.«containment» («X») («Q»))))
+
+noncomputable def cleanDefine_subset_certificate_84c5d058ca7e3f5ed9e8 {«X» : Type} («S» : (_root_.cleanType_Set_182ba6b3273812add6f5 («X»))) («T» : (_root_.cleanType_Set_182ba6b3273812add6f5 («X»))) («h» : ((_root_.cleanDefine_set_subset_05919499ab956b009bbe («S») («T»)))) : _root_.cleanStructure_SubsetInclusion_e8d6235fb697d1222ac9 («X») :=
+  (@_root_.cleanConstructor_certified_inclusion_e7f9cf6e90c9d6ad3496 («X») («S») («T») («h»))
+
+structure cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0 («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) : Type where
+  «ambient» : (_root_.cleanType_Set_182ba6b3273812add6f5 ((_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))))
+  «relative» : (_root_.cleanType_Set_182ba6b3273812add6f5 ((_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))))
+  «nesting» : ((_root_.cleanDefine_set_subset_05919499ab956b009bbe («relative») («ambient»)))
+
+noncomputable def cleanConstructor_topological_pair_893f9157fc0c0d34f192 («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («ambient» : (_root_.cleanType_Set_182ba6b3273812add6f5 ((_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))))) («relative» : (_root_.cleanType_Set_182ba6b3273812add6f5 ((_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))))) («nesting» : ((_root_.cleanDefine_set_subset_05919499ab956b009bbe («relative») («ambient»)))) : _root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0 («X») :=
+  @_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.mk «X» «ambient» «relative» «nesting»
+
+structure cleanStructure_PairInclusion_408d1a2490a0a0cf59a7 («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) : Type where
+  «source» : _root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0 («X»)
+  «target» : _root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0 («X»)
+  «ambient» : ((_root_.cleanDefine_set_subset_05919499ab956b009bbe ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») («source»))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») («target»)))))
+  «relative» : ((_root_.cleanDefine_set_subset_05919499ab956b009bbe ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») («source»))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») («target»)))))
+
+noncomputable def cleanConstructor_pair_inclusion_68a4229334f6df116ed3 («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («source» : _root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0 («X»)) («target» : _root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0 («X»)) («ambient» : ((_root_.cleanDefine_set_subset_05919499ab956b009bbe ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») («source»))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») («target»)))))) («relative» : ((_root_.cleanDefine_set_subset_05919499ab956b009bbe ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») («source»))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») («target»)))))) : _root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7 («X») :=
+  @_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.mk «X» «source» «target» «ambient» «relative»
+
+noncomputable def cleanDefine_ambient_inclusion_e637ff02635a4c29d717  («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («Q» : _root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7 («X»)) : _root_.cleanStructure_SubsetInclusion_e8d6235fb697d1222ac9 ((_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))) :=
+  (@_root_.cleanDefine_subset_certificate_84c5d058ca7e3f5ed9e8 ((_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»))))) ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«ambient» («X») («Q»))))
+
+noncomputable def cleanDefine_relative_inclusion_a2ddc981e30446a4dfd4  («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («Q» : _root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7 («X»)) : _root_.cleanStructure_SubsetInclusion_e8d6235fb697d1222ac9 ((_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))) :=
+  (@_root_.cleanDefine_subset_certificate_84c5d058ca7e3f5ed9e8 ((_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»))))) ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«relative» («X») («Q»))))
+
+noncomputable def cleanNotation_subspace_be05096fbe15a380fc30  («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («S» : (_root_.cleanType_Set_182ba6b3273812add6f5 ((_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))))) : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b) :=
+  (letI : TopologicalSpace X.carrier := X.str; TopCat.of S)
+
+noncomputable def cleanNotation_subspace_inclusion_12068e22f67bedee3fdf  («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («S» : (_root_.cleanType_Set_182ba6b3273812add6f5 ((_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))))) («T» : (_root_.cleanType_Set_182ba6b3273812add6f5 ((_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))))) («h» : ((_root_.cleanDefine_set_subset_05919499ab956b009bbe («S») («T»)))) : (_root_.cleanType_ContinuousMap_ef636b11c58f83e4d302 ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») («S»))) ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») («T»)))) :=
+  (letI : TopologicalSpace X.carrier := X.str; ContinuousMap.inclusion h)
+
+noncomputable def cleanDefine_ambient_continuous_map_764ea1f04ff7127fd2f8  («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («Q» : _root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7 («X»)) : (_root_.cleanType_ContinuousMap_ef636b11c58f83e4d302 ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))))) ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»)))))))) :=
+  (@_root_.cleanNotation_subspace_inclusion_12068e22f67bedee3fdf («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»))))) ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«ambient» («X») («Q»))))
+
+noncomputable def cleanDefine_relative_continuous_map_a95c95a4b8800086679a  («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («Q» : _root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7 («X»)) : (_root_.cleanType_ContinuousMap_ef636b11c58f83e4d302 ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))))) ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»)))))))) :=
+  (@_root_.cleanNotation_subspace_inclusion_12068e22f67bedee3fdf («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»))))) ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«relative» («X») («Q»))))
+
+noncomputable def cleanDefine_ambient_composite_609197fae1689ad89eaf  («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («Q» : _root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7 («X»)) : (_root_.cleanType_ContinuousMap_ef636b11c58f83e4d302 ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))))) ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»)))))))) :=
+  (@_root_.cleanNotation_compose_continuous_maps_2460db16810fc2d63335 ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))))) ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))))) ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»))))))) ((@_root_.cleanDefine_ambient_continuous_map_764ea1f04ff7127fd2f8 («X») («Q»))) ((@_root_.cleanNotation_subspace_inclusion_12068e22f67bedee3fdf («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«nesting» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))))))
+
+noncomputable def cleanDefine_relative_composite_7bcbb23395ca5c1c196c  («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («Q» : _root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7 («X»)) : (_root_.cleanType_ContinuousMap_ef636b11c58f83e4d302 ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))))) ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»)))))))) :=
+  (@_root_.cleanNotation_compose_continuous_maps_2460db16810fc2d63335 ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«source» («X») («Q»))))))) ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»))))))) ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»))))))) ((@_root_.cleanNotation_subspace_inclusion_12068e22f67bedee3fdf («X») ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«relative» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»))))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«ambient» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»))))) ((@_root_.cleanStructure_TopologicalPair_2cafe8fd0f1463cd71d0.«nesting» («X») ((@_root_.cleanStructure_PairInclusion_408d1a2490a0a0cf59a7.«target» («X») («Q»))))))) ((@_root_.cleanDefine_relative_continuous_map_a95c95a4b8800086679a («X») («Q»))))
+
 noncomputable def cleanDefine_level_problem_c8e2fcf7016c72fda9cf  («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («f» : (_root_.cleanType_ContinuousRealMap_74b566358ab2015f7fa9 («X»))) («a» : (_root_.cleanType_Real_107b6641a486642ad8e1)) : _root_.cleanStructure_InterlevelProblem_f19133edaa90929c385d :=
   (@_root_.cleanConstructor_interlevel_problem_f4b313c06bfab59d40f9 («X») («f») ((@_root_.cleanConstructor_endpoints_3622a2317e61075ae5a0 («a») («a»))) ((_root_.cleanDefine_no_endpoints_3aad239e18f86ce44c68)))
 
@@ -457,6 +520,12 @@ noncomputable def cleanDefine_level_fiber_97f29919b06d02c78417  («X» : (_root_
 
 noncomputable def cleanDefine_level_band_554683d78d3d0d75da99  («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («f» : (_root_.cleanType_ContinuousRealMap_74b566358ab2015f7fa9 («X»))) («a» : (_root_.cleanType_Real_107b6641a486642ad8e1)) («r» : (_root_.cleanType_Real_107b6641a486642ad8e1)) : (_root_.cleanType_Set_182ba6b3273812add6f5 ((_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»)))) :=
   (_root_.cleanNotation_set_of_8cabccf85aa2fb91712d ((fun (clean_bound_0 : (_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))) => (_root_.cleanDefine_conjunction_963f354411ee41f3dcd0 ((_root_.cleanDefine_real_at_most_436a151a896b113553d7 ((_root_.cleanNotation_real_difference_285267f55ec36308c915 («a») («r»))) ((@_root_.cleanDefine_real_map_value_3f7a012dd154511185b4 («X») («f») (clean_bound_0))))) ((_root_.cleanDefine_real_at_most_436a151a896b113553d7 ((@_root_.cleanDefine_real_map_value_3f7a012dd154511185b4 («X») («f») (clean_bound_0))) ((_root_.cleanNotation_real_sum_713c2cdea73d301a76c4 («a») («r»)))))))))
+
+noncomputable def cleanDefine_level_fiber_space_10622bdf94a711ad0672  («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («f» : (_root_.cleanType_ContinuousRealMap_74b566358ab2015f7fa9 («X»))) («a» : (_root_.cleanType_Real_107b6641a486642ad8e1)) : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b) :=
+  (@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanDefine_level_fiber_97f29919b06d02c78417 («X») («f») («a»))))
+
+noncomputable def cleanDefine_level_band_space_a4bc4b9b67075f3780e4  («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)) («f» : (_root_.cleanType_ContinuousRealMap_74b566358ab2015f7fa9 («X»))) («a» : (_root_.cleanType_Real_107b6641a486642ad8e1)) («r» : (_root_.cleanType_Real_107b6641a486642ad8e1)) : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b) :=
+  (@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((@_root_.cleanDefine_level_band_554683d78d3d0d75da99 («X») («f») («a») («r»))))
 
 
 open scoped Matrix
@@ -529,6 +598,39 @@ def «level_perturbation_pair_has_no_relative_points» : Prop :=
   ∀ («x» : (_root_.cleanType_Point_076f4ea9c8be8cf2cd06 («X»))),
   (_root_.cleanDefine_negation_9ec0af386428c726e6c3 ((_root_.cleanDefine_set_member_e64b7ad19acfc0b8910d («x») ((_root_.cleanDefine_inverse_image_31011f72ff8e2a9ce261 ((@_root_.cleanNotation_underlying_real_map_e84010b34b660d5061f5 («X») («g»))) ((_root_.cleanDefine_selected_endpoints_8dcb5c74e5ca1571a506 ((@_root_.cleanConstructor_endpoints_3622a2317e61075ae5a0 («a») («a»))) ((_root_.cleanDefine_no_endpoints_3aad239e18f86ce44c68)))))))))
 
+/--
+source: levels
+reference: subspace of the level fiber
+relationship: original
+-/
+def «level_pair_has_fiber_space» : Prop :=
+  ∀ («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)),
+  ∀ («f» «g» : (_root_.cleanType_ContinuousRealMap_74b566358ab2015f7fa9 («X»))),
+  ∀ («a» : (_root_.cleanType_Real_107b6641a486642ad8e1)),
+  (_root_.cleanDefine_same_space_cd844fce5465d4756706 ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((_root_.cleanDefine_inverse_image_31011f72ff8e2a9ce261 ((@_root_.cleanNotation_underlying_real_map_e84010b34b660d5061f5 («X») («g»))) ((_root_.cleanDefine_closed_interval_1a71d695dd1276061a67 ((@_root_.cleanConstructor_endpoints_3622a2317e61075ae5a0 («a») («a»))))))))) ((@_root_.cleanDefine_level_fiber_space_10622bdf94a711ad0672 («X») («g») («a»))))
+
+/--
+source: levels
+reference: subspace of the expanded band
+relationship: original
+-/
+def «expanded_level_pair_has_band_space» : Prop :=
+  ∀ («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)),
+  ∀ («f» : (_root_.cleanType_ContinuousRealMap_74b566358ab2015f7fa9 («X»))),
+  ∀ («a» «r» : (_root_.cleanType_Real_107b6641a486642ad8e1)),
+  (_root_.cleanDefine_same_space_cd844fce5465d4756706 ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((_root_.cleanDefine_inverse_image_31011f72ff8e2a9ce261 ((@_root_.cleanNotation_underlying_real_map_e84010b34b660d5061f5 («X») («f»))) ((_root_.cleanDefine_expanded_interval_f54a1e1ee489a897f1a2 ((@_root_.cleanConstructor_endpoints_3622a2317e61075ae5a0 («a») («a»))) («r»))))))) ((@_root_.cleanDefine_level_band_space_a4bc4b9b67075f3780e4 («X») («f») («a») («r»))))
+
+/--
+source: levels
+reference: subspace of the shifted fiber
+relationship: original
+-/
+def «shifted_level_pair_has_shifted_fiber_space» : Prop :=
+  ∀ («X» : (_root_.cleanType_TopologicalSpace_d66be29262ccb5d89e3b)),
+  ∀ («f» : (_root_.cleanType_ContinuousRealMap_74b566358ab2015f7fa9 («X»))),
+  ∀ («a» «t» : (_root_.cleanType_Real_107b6641a486642ad8e1)),
+  (_root_.cleanDefine_same_space_cd844fce5465d4756706 ((@_root_.cleanNotation_subspace_be05096fbe15a380fc30 («X») ((_root_.cleanDefine_inverse_image_31011f72ff8e2a9ce261 ((@_root_.cleanNotation_underlying_real_map_e84010b34b660d5061f5 («X») («f»))) ((_root_.cleanDefine_closed_interval_1a71d695dd1276061a67 ((_root_.cleanDefine_shifted_endpoints_b289f1dd1b5b2eb1b6c3 ((@_root_.cleanConstructor_endpoints_3622a2317e61075ae5a0 («a») («a»))) («t»))))))))) ((@_root_.cleanDefine_level_fiber_space_10622bdf94a711ad0672 («X») («f») ((_root_.cleanNotation_real_sum_713c2cdea73d301a76c4 («a») («t»))))))
+
 end CleanStatements
 
 namespace LevelOracle
@@ -540,6 +642,11 @@ def bandStatement : Prop := ∀ (X : cleanType_TopologicalSpace_d66be29262ccb5d8
 def emptyStatement : Prop := ∀ (X : cleanType_TopologicalSpace_d66be29262ccb5d89e3b) (f : cleanType_ContinuousRealMap_74b566358ab2015f7fa9 X) (a r : cleanType_Real_107b6641a486642ad8e1) (x : cleanType_Point_076f4ea9c8be8cf2cd06 X), cleanDefine_negation_9ec0af386428c726e6c3 (cleanDefine_set_member_e64b7ad19acfc0b8910d x (cleanDefine_inverse_image_31011f72ff8e2a9ce261 (cleanNotation_underlying_real_map_e84010b34b660d5061f5 X f) (cleanDefine_expanded_endpoints_b64db0823726d2564ae7 (cleanConstructor_endpoints_3622a2317e61075ae5a0 a a) cleanDefine_no_endpoints_3aad239e18f86ce44c68 r)))
 def shiftedStatement : Prop := ∀ (X : cleanType_TopologicalSpace_d66be29262ccb5d89e3b) (f : cleanType_ContinuousRealMap_74b566358ab2015f7fa9 X) (a t : cleanType_Real_107b6641a486642ad8e1), cleanDefine_equal_5fac732a65dd209a83f4 (cleanDefine_inverse_image_31011f72ff8e2a9ce261 (cleanNotation_underlying_real_map_e84010b34b660d5061f5 X f) (cleanDefine_closed_interval_1a71d695dd1276061a67 (cleanDefine_shifted_endpoints_b289f1dd1b5b2eb1b6c3 (cleanConstructor_endpoints_3622a2317e61075ae5a0 a a) t))) (cleanDefine_level_fiber_97f29919b06d02c78417 X f (cleanNotation_real_sum_713c2cdea73d301a76c4 a t))
 def perturbationEmptyStatement : Prop := ∀ (X : cleanType_TopologicalSpace_d66be29262ccb5d89e3b) (f g : cleanType_ContinuousRealMap_74b566358ab2015f7fa9 X) (a : cleanType_Real_107b6641a486642ad8e1) (x : cleanType_Point_076f4ea9c8be8cf2cd06 X), cleanDefine_negation_9ec0af386428c726e6c3 (cleanDefine_set_member_e64b7ad19acfc0b8910d x (cleanDefine_inverse_image_31011f72ff8e2a9ce261 (cleanNotation_underlying_real_map_e84010b34b660d5061f5 X g) (cleanDefine_selected_endpoints_8dcb5c74e5ca1571a506 (cleanConstructor_endpoints_3622a2317e61075ae5a0 a a) cleanDefine_no_endpoints_3aad239e18f86ce44c68)))
+noncomputable def fiberSpace (X : cleanType_TopologicalSpace_d66be29262ccb5d89e3b) (f : cleanType_ContinuousRealMap_74b566358ab2015f7fa9 X) (a : cleanType_Real_107b6641a486642ad8e1) : cleanType_TopologicalSpace_d66be29262ccb5d89e3b := cleanNotation_subspace_be05096fbe15a380fc30 X (cleanDefine_level_fiber_97f29919b06d02c78417 X f a)
+noncomputable def bandSpace (X : cleanType_TopologicalSpace_d66be29262ccb5d89e3b) (f : cleanType_ContinuousRealMap_74b566358ab2015f7fa9 X) (a r : cleanType_Real_107b6641a486642ad8e1) : cleanType_TopologicalSpace_d66be29262ccb5d89e3b := cleanNotation_subspace_be05096fbe15a380fc30 X (cleanDefine_level_band_554683d78d3d0d75da99 X f a r)
+def fiberSpaceStatement : Prop := ∀ (X : cleanType_TopologicalSpace_d66be29262ccb5d89e3b) (f g : cleanType_ContinuousRealMap_74b566358ab2015f7fa9 X) (a : cleanType_Real_107b6641a486642ad8e1), cleanDefine_same_space_cd844fce5465d4756706 (cleanNotation_subspace_be05096fbe15a380fc30 X (cleanDefine_inverse_image_31011f72ff8e2a9ce261 (cleanNotation_underlying_real_map_e84010b34b660d5061f5 X g) (cleanDefine_closed_interval_1a71d695dd1276061a67 (cleanConstructor_endpoints_3622a2317e61075ae5a0 a a)))) (cleanDefine_level_fiber_space_10622bdf94a711ad0672 X g a)
+def bandSpaceStatement : Prop := ∀ (X : cleanType_TopologicalSpace_d66be29262ccb5d89e3b) (f : cleanType_ContinuousRealMap_74b566358ab2015f7fa9 X) (a r : cleanType_Real_107b6641a486642ad8e1), cleanDefine_same_space_cd844fce5465d4756706 (cleanNotation_subspace_be05096fbe15a380fc30 X (cleanDefine_inverse_image_31011f72ff8e2a9ce261 (cleanNotation_underlying_real_map_e84010b34b660d5061f5 X f) (cleanDefine_expanded_interval_f54a1e1ee489a897f1a2 (cleanConstructor_endpoints_3622a2317e61075ae5a0 a a) r))) (cleanDefine_level_band_space_a4bc4b9b67075f3780e4 X f a r)
+def shiftedSpaceStatement : Prop := ∀ (X : cleanType_TopologicalSpace_d66be29262ccb5d89e3b) (f : cleanType_ContinuousRealMap_74b566358ab2015f7fa9 X) (a t : cleanType_Real_107b6641a486642ad8e1), cleanDefine_same_space_cd844fce5465d4756706 (cleanNotation_subspace_be05096fbe15a380fc30 X (cleanDefine_inverse_image_31011f72ff8e2a9ce261 (cleanNotation_underlying_real_map_e84010b34b660d5061f5 X f) (cleanDefine_closed_interval_1a71d695dd1276061a67 (cleanDefine_shifted_endpoints_b289f1dd1b5b2eb1b6c3 (cleanConstructor_endpoints_3622a2317e61075ae5a0 a a) t)))) (cleanDefine_level_fiber_space_10622bdf94a711ad0672 X f (cleanNotation_real_sum_713c2cdea73d301a76c4 a t))
 end LevelOracle
 
 theorem levelFiber : CleanStatements.level_pair_has_fiber := by
@@ -572,6 +679,18 @@ theorem perturbationRelativeEmpty : CleanStatements.level_perturbation_pair_has_
  change ¬ ((false = true ∧ g x = a) ∨ (false = true ∧ g x = a))
  simp
 
+theorem levelFiberSpace : CleanStatements.level_pair_has_fiber_space := by
+ intro X f g a
+ exact congrArg (cleanNotation_subspace_be05096fbe15a380fc30 X) (levelFiber X f g a)
+
+theorem levelBandSpace : CleanStatements.expanded_level_pair_has_band_space := by
+ intro X f a r
+ exact congrArg (cleanNotation_subspace_be05096fbe15a380fc30 X) (levelBand X f a r)
+
+theorem shiftedLevelSpace : CleanStatements.shifted_level_pair_has_shifted_fiber_space := by
+ intro X f a t
+ exact congrArg (cleanNotation_subspace_be05096fbe15a380fc30 X) (shiftedLevelFiber X f a t)
+
 open Lean Elab Command
 private def canonical : Expr → Expr
   | .lam _ t b i => .lam Name.anonymous (canonical t) (canonical b) i
@@ -597,5 +716,10 @@ same_basic_target CleanStatements.expanded_level_pair_has_band LevelOracle.bandS
 same_basic_target CleanStatements.expanded_level_pair_has_no_relative_points LevelOracle.emptyStatement
 same_basic_target CleanStatements.shifted_level_pair_has_shifted_fiber LevelOracle.shiftedStatement
 same_basic_target CleanStatements.level_perturbation_pair_has_no_relative_points LevelOracle.perturbationEmptyStatement
+same_basic_target cleanDefine_level_fiber_space_10622bdf94a711ad0672 LevelOracle.fiberSpace
+same_basic_target cleanDefine_level_band_space_a4bc4b9b67075f3780e4 LevelOracle.bandSpace
+same_basic_target CleanStatements.level_pair_has_fiber_space LevelOracle.fiberSpaceStatement
+same_basic_target CleanStatements.expanded_level_pair_has_band_space LevelOracle.bandSpaceStatement
+same_basic_target CleanStatements.shifted_level_pair_has_shifted_fiber_space LevelOracle.shiftedSpaceStatement
 
 -- generated: 2026-10-23 role=assisted; LLM-authored portions; see PROVENANCE.md

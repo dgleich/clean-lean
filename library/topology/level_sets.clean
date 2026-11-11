@@ -1,5 +1,6 @@
 -- generated: gpt-6 2026-11-11 role=assisted; see PROVENANCE.md
 Import "interlevel.clean"
+Import "pairs.clean"
 
 Define level problem(X,f,a):
   Let X: TopologicalSpace
@@ -23,6 +24,22 @@ Define level band(X,f,a,r):
   Let a,r: Real
   Returns: Set(Point(X))
   Equals: set of(function(x: Point(X),a-r ≤ real map value(X,f,x) and real map value(X,f,x) ≤ a+r))
+  Render latex: {f}^{{-1}}([{a}-{r},{a}+{r}])
+
+Define level fiber space(X,f,a):
+  Let X: TopologicalSpace
+  Let f: ContinuousRealMap(X)
+  Let a: Real
+  Returns: TopologicalSpace
+  Equals: subspace(X,level fiber(X,f,a))
+  Render latex: {f}^{{-1}}({a})
+
+Define level band space(X,f,a,r):
+  Let X: TopologicalSpace
+  Let f: ContinuousRealMap(X)
+  Let a,r: Real
+  Returns: TopologicalSpace
+  Equals: subspace(X,level band(X,f,a,r))
   Render latex: {f}^{{-1}}([{a}-{r},{a}+{r}])
 
 -- generated: 2026-10-23 role=assisted; LLM-authored portions; see PROVENANCE.md

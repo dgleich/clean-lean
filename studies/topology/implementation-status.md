@@ -16,7 +16,7 @@ current-revision validation.
 | Area | Current evidence | Still open |
 |---|---|---|
 | Relative and ordinary homology | [Clean-authored comparison maps](relative-ordinary-comparison.md), with six canonical targets and four inverse/naturality proofs; canonical pair-inclusion maps are used | Level-specific perturbation diagrams and image transport |
-| Level-set application | [Three assembled comparisons](level-homology-comparison.md), with four exact targets and three application proofs plus four generic helpers; nesting and zero inclusion are proved, not assumed | Identifying separately named fiber/band spaces, well-group equality and cover/excision |
+| Level-set application | [Three assembled comparisons](level-homology-comparison.md), with eight exact targets, six application proofs and five generic helpers; nesting and zero inclusion are proved, not assumed | Naturality and image transport for named fiber/band spaces, well-group equality and cover/excision |
 | Explicit joint API | Scoped proof lambdas, implicit domain recovery and value-dependent argument prefixes; nineteen native targets/proofs in the [evidence driver](../../tools/check_joint_proof_targets.py), 79 API/adapter/checker tests, 462 solver tests and 157 runtime tests | Production routing, general backward contextual recovery and unresolved lambda codomain discovery |
 | Corpus compatibility | All four documents produce identical legacy/joint text with stable fingerprints; all 92 corpus proofs pass after the latest change | This does not establish general target uniqueness or full regression |
 | Full Python discovery | Immutable full jobs are running. The alphabetically first class loads active labels in `setUpClass`, before unittest prints a test name | No full discovery pass at the current revision |
@@ -576,4 +576,20 @@ open. See the [constructive rule](../../docs/spec.md#direct-lambda-alternatives-
 The preceding computed-index reuse revision also finished its 157 runtime and
 462 solver tests successfully. Those counts describe that revision, not a full
 regression result for the lambda change. The immutable full jobs remain live.
+:::
+
+:::llm gpt-6 2026-11-11 role=assisted
+
+Named fiber and band spaces are now Clean-authored subspaces with their inherited
+topologies. The level-set driver checks thirteen exact targets and eight set/space
+identities. The level homology driver checks eight exact targets, six application
+proofs and five generic helpers, including three shorter statements asserting an
+isomorphism with the named space's ordinary homology. `isomorphic modules` is a
+Clean-authored existential pair of inverse maps, not a coercion or selected map.
+The original comparisons with the canonical reverse map are preserved.
+Naturality of the named-space transport, perturbation-image diagrams and the
+well-group formula remain open. No syntax extension or compiler change is needed.
+
+The preceding distinct-lambda-codomain revision also completed all 157 joint
+runtime tests successfully; its full immutable regression job is still running.
 :::

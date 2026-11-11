@@ -12,4 +12,13 @@ Condition inverse module maps(field,M,N,f,g):
     module composition(field,N,M,N,g,f) = module identity(field,N)
   Render: {f} and {g} are inverse maps
 
+Condition isomorphic modules(field,M,N):
+  Let K: Type
+  Let field: FieldStructure(K)
+  Let M,N: CoefficientModule(K,field)
+  Holds when:
+    there exists (f: ModuleMap(K,field,M,N),
+      there exists (g: ModuleMap(K,field,N,M),inverse module maps(field,M,N,f,g)))
+  Render: {M} and {N} are isomorphic
+
 -- generated: 2026-10-23 role=assisted; LLM-authored portions; see PROVENANCE.md

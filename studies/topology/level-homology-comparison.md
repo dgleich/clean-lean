@@ -2,7 +2,7 @@
 
 # Level-pair homology: assembling the certificates and maps
 
-[The three Clean statements](LevelHomologyComparison.clean) assert an ordinary
+[The Clean statements](LevelHomologyComparison.clean) assert an ordinary
 homology comparison for expanded, perturbed and shifted level pairs. Their
 premises are the space, coefficient/degree choice, continuous functions and real
 parameters. They do not assume nesting, emptiness or a zero chain inclusion.
@@ -69,8 +69,8 @@ Outputs: [statements](LevelHomologyComparison.lean),
 ## What remains
 
 The comparison target here is the ordinary homology of each constructed ambient
-subspace. Identifying it with separately named fiber/band spaces and tracking
-images under those identifications remain further application work. The generic
+subspace. The named-space conclusions below identify it with fiber/band spaces. Tracking
+images under those identifications remains further application work. The generic
 pair-inclusion comparison is already natural, but the study still needs a
 level-specific diagram using its actual perturbation inclusions. No two-image
 well-group formula or closed-cover/excision theorem is proved here.
@@ -86,4 +86,59 @@ under `assembled_level_homology_comparison` in
 [the compatibility report](../parameterized-literals/compatibility.json).
 Reference HTML IDs/links and provenance checks pass. Full regression, active-label
 validation and the browser rebuild remain live and are not counted as complete.
+:::
+
+:::llm gpt-6 2026-11-11 role=assisted
+
+## Named-space conclusions
+
+The three additional results refer to `level band space(X,f,a,r)`,
+`level fiber space(X,g,a)`, and `level fiber space(X,f,a+t)` directly. For example,
+the expanded case ends with this excerpt (all parameters are declared in the file):
+
+```clean
+Let S = expanded pair(level problem(X,f,a),r)
+Let W = level band space(X,f,a,r)
+Conclude:
+  there exists (nesting: Evidence((nested pair(X,S))),
+    isomorphic modules(field,relative homology(field,H,X,certify pair data(X,S,nesting)),
+      homology module(field,H,W)))
+```
+
+`isomorphic modules` is authored in Clean: there exist a map in each direction
+satisfying `inverse module maps`. It is a condition, not a chosen isomorphism or
+an implicit conversion. Its Lean target is the corresponding nested existential
+with the declared inverse-map condition. Coefficient structures remain explicit.
+No new native definition, grammar or proof-search facility is required.
+
+The proof transports the existing inverse maps along the proved equality between
+the ambient subspace and the named space. The original stronger statements remain:
+they identify the inverse of the canonical ordinary-to-relative map. The shorter
+named-space statements assert existence of inverse maps; they do not select a
+canonical transport map or prove naturality of that transport. The inverse laws
+are preserved by equality elimination, not by assuming the desired isomorphism.
+The well-group equality, perturbation-image diagram and excision remain open.
+:::
+
+:::llm gpt-6 2026-11-11 role=assisted
+
+Validation: eight canonical targets and six application proofs pass, with five
+generic helper proofs. The new helper transports the constructed inverse maps
+along a proved equality of bundled spaces. Independent expected statements retain
+the two local definitions S and W, the nesting evidence binder, and the declared
+isomorphism condition. The companion level-set verifier checks thirteen exact
+targets and eight set/space proofs. These are kernel-checked applications, not
+proofs of the well-group equality.
+:::
+
+:::llm gpt-6 2026-11-11 role=assisted
+
+The two declaration modules and both study documents produce identical
+legacy/joint Lean under stable source fingerprints. All 92 joint corpus proofs
+pass; the separately regenerated production corpus also passes Lean. Evidence is
+stored under `named_level_spaces` in
+[the compatibility report](../parameterized-literals/compatibility.json).
+The reference links, source-tree specimen and provenance check pass. This library
+change does not settle the still-running full compiler regression or active-label
+performance validation.
 :::

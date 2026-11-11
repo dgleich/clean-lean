@@ -47,4 +47,25 @@ Result level perturbation pair has no relative points:
   Let x: Point(X)
   Conclude: not(x ∈ perturbed pair(level problem(X,f,a),g).relative)
 
+Result level pair has fiber space:
+  Attribution: levels; subspace of the level fiber; original
+  Let X: TopologicalSpace
+  Let f,g: ContinuousRealMap(X)
+  Let a: Real
+  Conclude: subspace(X,perturbed pair(level problem(X,f,a),g).ambient) = level fiber space(X,g,a)
+
+Result expanded level pair has band space:
+  Attribution: levels; subspace of the expanded band; original
+  Let X: TopologicalSpace
+  Let f: ContinuousRealMap(X)
+  Let a,r: Real
+  Conclude: subspace(X,expanded pair(level problem(X,f,a),r).ambient) = level band space(X,f,a,r)
+
+Result shifted level pair has shifted fiber space:
+  Attribution: levels; subspace of the shifted fiber; original
+  Let X: TopologicalSpace
+  Let f: ContinuousRealMap(X)
+  Let a,t: Real
+  Conclude: subspace(X,shifted pair(level problem(X,f,a),t).ambient) = level fiber space(X,f,a+t)
+
 -- generated: 2026-10-23 role=assisted; LLM-authored portions; see PROVENANCE.md
