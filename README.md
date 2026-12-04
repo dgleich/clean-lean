@@ -6,7 +6,23 @@ Clean is an experimental language for writing mathematical definitions and theor
 statements in a form you can read aloud. The same source translates to Lean and
 renders as LaTeX, with attribution attached to each result.
 
-For example, the determinant of a product is the product of the determinants:
+:::llm gpt-6 2026-12-04 role=assisted
+
+## Clean and Lean theorem statements
+
+Here are three statements in Clean alongside their ordinary Mathlib/Lean form.
+Each Lean example includes its imports and a one-line proof so it can be
+checked as written. Everything before `:= by` is the theorem statement.
+These are readable, handwritten equivalents: the translator preserves explicit
+module wrappers in its generated Lean. Clean does **not** generate the proofs
+shown here. Attribution remains in the Clean source; Lean has no required
+bibliographic field in a theorem declaration.
+
+### A determinant identity
+
+The determinant of a product is the product of the determinants.
+
+**Clean**
 
 ```text
 -- Import mathematical vocabulary and bibliography entries.
@@ -21,10 +37,97 @@ Result determinant product:
     Conclude: det(A*B) = det(A)*det(B)
 ```
 
+**Lean**
+
+```lean
+import Mathlib.Data.Complex.Basic
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
+theorem determinant_product (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℂ) :
+    Matrix.det (A * B) = Matrix.det A * Matrix.det B := by
+  exact Matrix.det_mul A B
+```
+
+Lean indexes matrices by row and column types: `Fin n` supplies n indices,
+so `Matrix (Fin n) (Fin n) ℂ` is the type of complex n×n matrices.
+
 `Let` introduces the objects; `Conclude` states the claim. `Attribution` records
 where the result comes from—here, Mathlib's determinant theorem, specialized to
 complex matrices. The two imports supply the mathematical vocabulary and source
 details. Import paths in this example are relative to a file in `examples/`.
+
+### Adjacency symmetry
+
+For an undirected graph, an edge from u to v is also an edge from v to u.
+
+**Clean**
+
+```text
+Import "../library/graph_theory.clean"
+Import "../library/sources.clean"
+
+Result adjacency symmetry:
+    Attribution: mathlib; SimpleGraph.adj_symm; specialized
+    Let n: Natural
+    Let G: Graph(n)
+    -- Both vertices belong to the same finite vertex type.
+    Let u, v: Vertex(n)
+    Assume edge: adjacent(G,u,v)
+    Conclude: adjacent(G,v,u)
+```
+
+`Let n: Natural` is the compact alternative to `Let n be a natural number`.
+The [graph module](library/graph_theory.clean) supplies the meaning of `adjacent`.
+
+**Lean**
+
+```lean
+import Mathlib.Combinatorics.SimpleGraph.Basic
+
+theorem adjacency_symmetry (n : ℕ) (G : SimpleGraph (Fin n))
+    (u v : Fin n) (edge : G.Adj u v) : G.Adj v u := by
+  exact G.adj_symm edge
+```
+
+The named Clean assumption becomes a named Lean argument, `edge : G.Adj u v`.
+`Fin n` is the type of n vertices, indexed from 0 to n−1.
+
+### Continuity of a composition
+
+The composition of two continuous real functions is continuous.
+
+**Clean**
+
+```text
+Import "../library/analysis.clean"
+Import "../library/sources.clean"
+
+Result continuous composition:
+    Attribution: mathlib; Continuous.comp; specialized
+    -- The two type arguments are the domain and codomain.
+    Let f, g: Function(Real,Real)
+    Assume hf: continuous(f)
+    Assume hg: continuous(g)
+    Conclude: continuous(compose(f,g))
+```
+
+Here `hf` and `hg` name the two hypotheses. Result names can contain spaces;
+the current parser requires each assumption name to be a single identifier.
+
+**Lean**
+
+```lean
+import Mathlib.Topology.Instances.Real.Lemmas
+
+theorem continuous_composition (f g : ℝ → ℝ)
+    (hf : Continuous f) (hg : Continuous g) : Continuous (f ∘ g) := by
+  exact hf.comp hg
+```
+
+Lean writes the function type as `ℝ → ℝ` and composition as `f ∘ g`.
+Both versions assert continuity of f after g.
+
+:::
 
 For a result with hypotheses, use named `Assume` clauses. The
 [eigenvector example](examples/similarity.clean) shows how an eigenvector changes
@@ -92,47 +195,6 @@ Result similarity transforms eigenvector:
 
 The word `and` joins two claims in one conclusion. Indentation groups the
 multiline expression. See the [source example](examples/similarity.clean).
-
-### State a graph property
-
-For an undirected graph, an edge from u to v is also an edge from v to u.
-
-```text
-Import "../library/graph_theory.clean"
-Import "../library/sources.clean"
-
-Result adjacency symmetry:
-    Attribution: mathlib; SimpleGraph.adj_symm; specialized
-    Let n: Natural
-    Let G: Graph(n)
-    -- Both vertices belong to the same finite vertex type.
-    Let u, v: Vertex(n)
-    Assume edge: adjacent(G,u,v)
-    Conclude: adjacent(G,v,u)
-```
-
-`Let n: Natural` is the compact alternative to `Let n be a natural number`.
-The [graph module](library/graph_theory.clean) supplies the meaning of `adjacent`.
-
-### Work with functions and predicates
-
-The composition of two continuous real functions is continuous.
-
-```text
-Import "../library/analysis.clean"
-Import "../library/sources.clean"
-
-Result continuous composition:
-    Attribution: mathlib; Continuous.comp; specialized
-    -- The two type arguments are the domain and codomain.
-    Let f, g: Function(Real,Real)
-    Assume hf: continuous(f)
-    Assume hg: continuous(g)
-    Conclude: continuous(compose(f,g))
-```
-
-Here `hf` and `hg` name the two hypotheses. Result names can contain spaces;
-the current parser requires each assumption name to be a single identifier.
 
 ### Define your own mathematical expressions
 
