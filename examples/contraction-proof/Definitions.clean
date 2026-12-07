@@ -1,0 +1,14 @@
+-- generated: gpt-6 2026-12-07 role=assisted; see PROVENANCE.md
+Import "../../library/analysis.clean"
+
+Define distance(x: Real,y: Real): Real:
+  Equals: abs(x-y)
+  Render latex: \lvert {x}-{y}\rvert
+
+Condition contraction(f: Function(Real,Real),q: Real):
+  Holds when:
+    0 ≤ q and q < 1 and
+    for every (x: Real,for every (y: Real,distance(f(x),f(y)) ≤ q*distance(x,y)))
+  Render: {f} is a contraction with factor {q}
+
+-- generated: gpt-6 2026-12-07 role=assisted; LLM-authored portions; see PROVENANCE.md

@@ -1,0 +1,26 @@
+-- generated: gpt-6 2026-12-07 role=assisted; see PROVENANCE.md
+Import "Definitions.clean"
+
+Source contraction_estimates:
+  Kind: other
+  Label: Elementary contraction estimates
+  Title: Standard real contraction estimates, stated for this walkthrough
+
+Result residual bounds fixed point error:
+  Attribution: contraction_estimates; a posteriori error estimate; adapted
+  Let f: Function(Real,Real)
+  Let q,p,x: Real
+  Assume shrinking: contraction(f,q)
+  Assume fixed: f(p) = p
+  Conclude: distance(x,p) ≤ distance(x,f(x))/(1-q)
+
+Result contraction fixed point is unique:
+  Attribution: contraction_estimates; uniqueness of an existing fixed point; adapted
+  Let f: Function(Real,Real)
+  Let q,p,r: Real
+  Assume shrinking: contraction(f,q)
+  Assume first: f(p) = p
+  Assume second: f(r) = r
+  Conclude: p = r
+
+-- generated: gpt-6 2026-12-07 role=assisted; LLM-authored portions; see PROVENANCE.md

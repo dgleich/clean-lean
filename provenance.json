@@ -9392,6 +9392,72 @@
       "mode": "markdown",
       "model": "gpt-6",
       "date": "2026-12-07"
+    },
+    "examples/contraction-proof/Definitions.clean": {
+      "origin": "llm-assisted",
+      "mode": "comment",
+      "comment": [
+        "-- ",
+        ""
+      ],
+      "model": "gpt-6",
+      "date": "2026-12-07"
+    },
+    "examples/contraction-proof/Statement.clean": {
+      "origin": "llm-assisted",
+      "mode": "comment",
+      "comment": [
+        "-- ",
+        ""
+      ],
+      "model": "gpt-6",
+      "date": "2026-12-07"
+    },
+    "examples/contraction-proof/Proof.lean.inc": {
+      "origin": "llm-assisted",
+      "mode": "comment",
+      "comment": [
+        "-- ",
+        ""
+      ],
+      "model": "gpt-6",
+      "date": "2026-12-07"
+    },
+    "examples/contraction-proof/verify.py": {
+      "origin": "llm-assisted",
+      "mode": "comment",
+      "comment": [
+        "# ",
+        ""
+      ],
+      "model": "gpt-6",
+      "date": "2026-12-07"
+    },
+    "examples/contraction-proof/generated/Statements.lean": {
+      "origin": "llm-assisted",
+      "mode": "comment",
+      "comment": [
+        "-- ",
+        ""
+      ],
+      "model": "gpt-6",
+      "date": "2026-12-07"
+    },
+    "examples/contraction-proof/generated/Verified.lean": {
+      "origin": "llm-assisted",
+      "mode": "comment",
+      "comment": [
+        "-- ",
+        ""
+      ],
+      "model": "gpt-6",
+      "date": "2026-12-07"
+    },
+    "examples/contraction-proof/README.md": {
+      "origin": "llm-assisted",
+      "mode": "markdown",
+      "model": "gpt-6",
+      "date": "2026-12-07"
     }
   }
 }

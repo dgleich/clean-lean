@@ -328,6 +328,14 @@ a separate Lean proof, and one command that regenerates and checks the result:
 python examples/first-proof/verify.py
 ```
 
+For a more substantial example, try the [contraction walkthrough](examples/contraction-proof/README.md):
+define distance and a quantified contraction condition in Clean, then prove a
+residual error bound and uniqueness of an existing fixed point in Lean.
+
+```sh
+python examples/contraction-proof/verify.py
+```
+
 The walkthrough includes setup instructions and a prompt you can give an agent.
 Clean is an early, human-directed, LLM-assisted prototype: language design and
 mathematical scope have been guided by David Gleich, while much of the implementation
