@@ -1,0 +1,11 @@
+-- generated: gpt-6 2026-12-07 role=assisted; see PROVENANCE.md
+Import "../../library/linear_algebra.clean"
+Import "../../library/sources.clean"
+
+Result determinant of transposed product:
+  Attribution: mathlib; Matrix.det_transpose; adapted; scope: combined with Matrix.det_mul
+  Let n: Natural
+  Let A, B: Matrix(n,n,Complex)
+  Conclude: det(transpose(A*B)) = det(A)*det(B)
+
+-- generated: gpt-6 2026-12-07 role=assisted; LLM-authored portions; see PROVENANCE.md

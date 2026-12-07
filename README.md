@@ -311,16 +311,42 @@ Lean declaration. Ordinary comments remain unpublished. See the
 and [precise syntax and limits](docs/literate-text.md). LaTeX rendering is implemented;
 Typst payloads are preserved but require a future Typst renderer.
 
+:::llm gpt-6 2026-12-07 role=assisted
+
+## Using Clean with an agent
+
+The practical workflow is to point an agent at this repository and ask it to
+formalize your theorem **within Clean**, or explain precisely what Clean needs
+to add to express it. Review the Clean statement and its assumptions first; then
+have the agent generate Lean and prove that generated proposition.
+
+Follow the [first-proof walkthrough](examples/first-proof/README.md) for a complete
+example: an authored Clean theorem about determinants, its generated Lean statement,
+a separate Lean proof, and one command that regenerates and checks the result:
+
+```sh
+python examples/first-proof/verify.py
+```
+
+The walkthrough includes setup instructions and a prompt you can give an agent.
+Clean is an early, human-directed, LLM-assisted prototype: language design and
+mathematical scope have been guided by David Gleich, while much of the implementation
+and documentation was drafted by LLMs. Expect missing features and uneven repository
+organization. A successful translation is not a proof, and a checked proof still
+needs human review of whether the formal statement means what was intended.
+See the [magnetic study](studies/magnetic/README.md) for a larger application.
+
+:::
+
 ## Try it
 
 Python 3.10+ is sufficient for the core translator. BibTeX imports use an optional dependency: install with `python3 -m pip install -e ".[bibtex]"`. Run from this directory:
 
 ```sh
 python3 -m cleanlang check corpus/*.clean
-python3 -m cleanlang build corpus/*.clean examples/similarity.clean examples/extension.clean examples/notation.clean
 python3 -m cleanlang build examples/determinants.clean
 python3 -m cleanlang lean examples/notation.clean
-python3 -m unittest discover -s tests -v
+python3 examples/first-proof/verify.py
 ```
 
 `check` validates supported Clean syntax and signatures. It does not run Lean. Generated wrappers allow Lean to check each declared `Means` expression, including parameter and return types.
