@@ -24,6 +24,9 @@ def main():
                         (HERE / 'Proof.lean.inc').read_text())
     subprocess.run([os.environ.get('LAKE', 'lake'), 'env', 'lean', str(verified)],
                    cwd=ROOT, check=True)
+    subprocess.run([os.environ.get('LAKE', 'lake'), 'env', 'lean',
+                    str(HERE / 'Natural.lean')], cwd=ROOT, check=True)
+    print('PASS: Handwritten Lean comparison checked.')
     print('PASS: Lean checked both proofs of the freshly generated contraction statements.')
 
 

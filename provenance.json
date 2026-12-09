@@ -9458,6 +9458,16 @@
       "mode": "markdown",
       "model": "gpt-6",
       "date": "2026-12-07"
+    },
+    "examples/contraction-proof/Natural.lean": {
+      "origin": "llm-assisted",
+      "mode": "comment",
+      "comment": [
+        "-- ",
+        ""
+      ],
+      "model": "gpt-6",
+      "date": "2026-12-09"
     }
   }
 }

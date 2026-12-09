@@ -97,22 +97,42 @@ The real domains, strict bound q < 1, and fixed-point equations matter. Review
 those before asking an agent for the proof. In particular, changing q < 1 to
 q ≤ 1 would permit the identity function, which has many fixed points.
 
-## What Lean must prove
+:::llm gpt-6 2026-12-09 role=assisted
 
-[generated/Statements.lean](generated/Statements.lean) contains the actual
-wrapper-based declarations. In ordinary Lean notation, the first claim reads:
+## The natural Lean statements
+
+The Clean statements above use a named condition. In handwritten Lean we would
+name that condition too, using the existing real distance `dist`:
 
 ```lean
-∀ (f : ℝ → ℝ) (q p x : ℝ),
-  ((0 ≤ q ∧ q < 1) ∧ ∀ u v : ℝ, |f u - f v| ≤ q * |u - v|) →
-  f p = p →
-  |x - p| ≤ |x - f x| / (1 - q)
+def IsContraction (f : ℝ → ℝ) (q : ℝ) : Prop :=
+  0 ≤ q ∧ q < 1 ∧ ∀ x y, dist (f x) (f y) ≤ q * dist x y
 ```
 
-This is an explanatory equivalent, not a second theorem used instead of the
-generated one. [Proof.lean.inc](Proof.lean.inc) proves
-`CleanStatements.residual_bounds_fixed_point_error` and
-`CleanStatements.contraction_fixed_point_is_unique` themselves.
+Then the theorem headers are:
+
+```lean
+theorem residual_bounds_fixed_point_error
+    {f : ℝ → ℝ} {q p : ℝ} (x : ℝ)
+    (hf : IsContraction f q) (hp : f p = p) :
+    dist x p ≤ dist x (f x) / (1 - q)
+
+theorem fixed_point_unique
+    {f : ℝ → ℝ} {q p r : ℝ}
+    (hf : IsContraction f q) (hp : f p = p) (hr : f r = r) :
+    p = r
+```
+
+Proofs are omitted from these header excerpts. [Natural.lean](Natural.lean)
+contains the complete, checked handwritten definitions and proofs. Its implicit
+parameters use Lean's usual braces; it uses named hypotheses and ordinary metric
+notation throughout. On real numbers, `dist x y` is the absolute difference used
+by our Clean definition.
+
+The workflow still separately proves the generated Clean propositions in
+[Proof.lean.inc](Proof.lean.inc). The verifier checks both that generated proof
+file and the handwritten comparison file; the latter does not replace the former.
+:::
 
 The proof has four mathematical steps:
 

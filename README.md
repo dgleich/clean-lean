@@ -10,9 +10,9 @@ renders as LaTeX, with attribution attached to each result.
 
 ## Clean and Lean theorem statements
 
-Here are three statements in Clean alongside their ordinary Mathlib/Lean form.
-Each Lean example includes its imports and a one-line proof so it can be
-checked as written. Everything before `:= by` is the theorem statement.
+Here are statements in Clean alongside their ordinary Mathlib/Lean form.
+The first three Lean examples include imports and one-line proofs so they can be
+checked as written. The contraction example links to its longer proofs. Everything before `:= by` is the theorem statement.
 These are readable, handwritten equivalents: the translator preserves explicit
 module wrappers in its generated Lean. Clean does **not** generate the proofs
 shown here. Attribution remains in the Clean source; Lean has no required
@@ -126,6 +126,58 @@ theorem continuous_composition (f g : ℝ → ℝ)
 
 Lean writes the function type as `ℝ → ℝ` and composition as `f ∘ g`.
 Both versions assert continuity of f after g.
+
+:::llm gpt-6 2026-12-09 role=assisted
+
+### A contraction error bound
+
+Both versions name the contraction condition before stating the theorem.
+In Clean, `distance(x,y)` is defined as `abs(x-y)`; Lean already supplies `dist`.
+
+**Clean definition**
+
+```text
+Condition contraction(f: Function(Real,Real),q: Real):
+  Holds when:
+    0 ≤ q and q < 1 and
+    for every (x: Real,for every (y: Real,distance(f(x),f(y)) ≤ q*distance(x,y)))
+```
+
+**Lean definition**
+
+```lean
+def IsContraction (f : ℝ → ℝ) (q : ℝ) : Prop :=
+  0 ≤ q ∧ q < 1 ∧ ∀ x y, dist (f x) (f y) ≤ q * dist x y
+```
+
+**Clean statement**
+
+```text
+Result residual bounds fixed point error:
+  Attribution: contraction_estimates; a posteriori error estimate; adapted
+  Let f: Function(Real,Real)
+  Let q,p,x: Real
+  Assume shrinking: contraction(f,q)
+  Assume fixed: f(p) = p
+  Conclude: distance(x,p) ≤ distance(x,f(x))/(1-q)
+```
+
+**Lean statement** (theorem header; proof omitted here)
+
+```lean
+theorem residual_bounds_fixed_point_error
+    {f : ℝ → ℝ} {q p : ℝ} (x : ℝ)
+    (hf : IsContraction f q) (hp : f p = p) :
+    dist x p ≤ dist x (f x) / (1 - q)
+```
+
+Lean's braces mark arguments inferred at use sites; the named hypotheses are
+ordinary theorem arguments. Both versions assume that p is a fixed point and
+bound the error at x by its residual. See the [walkthrough](examples/contraction-proof/README.md)
+for the complete Clean source and [handwritten Lean](examples/contraction-proof/Natural.lean)
+for the definition and checked proofs.
+
+:::
 
 :::
 
